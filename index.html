@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎂</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(-45deg, #ff758c, #ff7eb3, #96e6a1, #d4fc79);
+            background-size: 400% 400%;
+            animation: gradientBg 12s ease infinite;
+        }
+        @keyframes gradientBg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .screen-active {
+            display: flex !important;
+            animation: fadeIn 0.8s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .floating {
+            animation: floatAnim 4s ease-in-out infinite;
+        }
+        @keyframes floatAnim {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .seqiii-sig {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .seqiii-sig::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #fbbf24, transparent);
+        }
+    </style>
+</head>
+<body class="gradient-bg text-gray-800 font-sans min-h-screen overflow-x-hidden relative">
+
+    <audio id="bg-music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="w-full min-h-screen flex flex-col justify-center items-center px-4 py-8 relative z-10">
+
+        <section id="screen-1" class="screen-active hidden flex-col justify-center items-center text-center max-w-xl">
+            <h1 class="text-5xl md:text-6xl font-extrabold text-white drop-shadow-lg floating mb-4">
+                Happy Birthday! ✨
+            </h1>
+            <p class="text-xl md:text-2xl text-white font-medium mb-8 max-w-md">
+                A precious day for a beautiful soul. Your special gift is waiting...
+            </p>
+            <button onclick="playMusic(); changeScreen(1, 2);" class="bg-white text-pink-600 font-bold text-lg px-8 py-4 rounded-full shadow-xl hover:scale-105 active:scale-95 transition transform cursor-pointer">
+                Enter The Magic ✨
+            </button>
+        </section>
+
+        <section id="screen-2" class="hidden flex-col justify-center items-center text-center max-w-2xl bg-white/80 backdrop-blur-md p-8 md:p-12 rounded-3xl shadow-2xl border border-white/40">
+            <h2 class="text-3xl font-bold text-pink-600 mb-6 flex items-center gap-2">My Heartfelt Letter 💌</h2>
+            
+            <div class="overflow-hidden rounded-2xl shadow-lg mb-6 w-56 h-64 border-4 border-white">
+                <img src="1.jpg" alt="Memory 1" class="w-full h-full object-cover">
+            </div>
+
+            <p class="text-xl leading-relaxed text-gray-700 font-semibold mb-8 italic">
+                "Wishing you a very Happy Birthday! May your day be as beautiful, bright, and incredible as you are. I am so grateful to have you in my life. May our friendship remain safe and sound like this, forever. 💕✨"
+            </p>
+            <button onclick="changeScreen(2, 3)" class="bg-pink-500 text-white font-bold px-8 py-3 rounded-full shadow-md hover:bg-pink-600 cursor-pointer">
+                Next Memory ➔
+            </button>
+        </section>
+
+        <section id="screen-3" class="hidden flex-col justify-center items-center text-center max-w-2xl w-full bg-white/80 backdrop-blur-md p-6 md:p-10 rounded-3xl shadow-2xl border border-white/40">
+            <h2 class="text-3xl font-bold text-teal-600 mb-6">Our Journey Together 🌟</h2>
+            
+            <div class="overflow-hidden rounded-2xl shadow-lg mb-6 w-56 h-64 border-4 border-white mx-auto">
+                <img src="2.jpg" alt="Memory 2" class="w-full h-full object-cover">
+            </div>
+
+            <div class="w-full space-y-4 text-left max-w-md mx-auto mb-6">
+                <div class="bg-white/50 p-4 rounded-xl shadow-sm">
+                    <h4 class="font-bold text-gray-800">The Beautiful Bond</h4>
+                    <p class="text-sm text-gray-600 mt-1">Jab zindagi ne mujhe aapse milwaya aur hamari dosti shuru hui. ✨</p>
+                </div>
+                <div class="bg-white/50 p-4 rounded-xl shadow-sm">
+                    <h4 class="font-bold text-gray-800">Unending Conversations</h4>
+                    <p class="text-sm text-gray-600 mt-1">Woh baatein jo humesha haseen lagti hain. ☕</p>
+                </div>
+            </div>
+
+            <button onclick="changeScreen(3, 4)" class="bg-teal-500 text-white font-bold px-8 py-3 rounded-full shadow-md hover:bg-teal-600 cursor-pointer">
+                Why You're Special ➔
+            </button>
+        </section>
+
+        <section id="screen-4" class="hidden flex-col justify-center items-center text-center max-w-xl bg-white/80 backdrop-blur-md p-8 rounded-3xl shadow-2xl border border-white/40">
+            <h2 class="text-3xl font-bold text-rose-600 mb-6">Why You Are So Special 💝</h2>
+            
+            <div class="overflow-hidden rounded-2xl shadow-lg mb-6 w-56 h-64 border-4 border-white mx-auto">
+                <img src="3.jpg" alt="Memory 3" class="w-full h-full object-cover">
+            </div>
+
+            <ul class="text-left space-y-3 mb-8 text-lg font-medium text-gray-700 max-w-sm mx-auto">
+                <li class="flex items-center gap-2">💖 <span class="bg-rose-100 px-3 py-1 rounded-lg">Aapki smile jo sabka dil jeet leti hai.</span></li>
+                <li class="flex items-center gap-2">🌟 <span class="bg-rose-100 px-3 py-1 rounded-lg">Aapka sab se mukhlis aur sacha behave karna.</span></li>
+                <li class="flex items-center gap-2">✨ <span class="bg-rose-100 px-3 py-1 rounded-lg">You make ordinary days extraordinary!</span></li>
+            </ul>
+
+            <button onclick="changeScreen(4, 5); triggerCelebrationConfetti();" class="bg-rose-500 text-white font-bold px-8 py-3 rounded-full shadow-md hover:bg-rose-600 cursor-pointer">
+                The Final Surprise ➔
+            </button>
+        </section>
+
+        <section id="screen-5" class="hidden flex-col justify-center items-center text-center max-w-xl bg-white/90 backdrop-blur-md p-8 md:p-12 rounded-3xl shadow-2xl border-2 border-yellow-300">
+            <h2 class="text-4xl font-extrabold text-amber-500 mb-4 floating">Make A Wish! 🎂</h2>
+            <p class="text-xl text-gray-600 font-medium mb-6">Blow the candles and claim your happiness today.</p>
+            
+            <div class="text-6xl mb-8 animate-pulse">🎂🎈🎊</div>
+
+            <button onclick="triggerFinalBlast()" class="bg-amber-400 text-amber-950 font-black text-xl px-10 py-5 rounded-full shadow-2xl hover:bg-amber-300 active:scale-95 transition transform cursor-pointer">
+                Blow The Candles! 🕯️
+            </button>
+
+            <p class="mt-12 seqiii-sig text-lg font-bold text-gray-700 tracking-wide">
+                <span class="text-rose-500 font-medium">Made with 💖 by</span> <span class="bg-gradient-to-r from-amber-500 to-orange-600 text-white font-extrabold px-4 py-1.5 rounded-full shadow-md ml-1 text-sm tracking-wider uppercase">Seqiii</span>
+            </p>
+        </section>
+
+    </div>
+
+    <script>
+        // Screen Navigation Logic
+        function changeScreen(current, next) {
+            document.getElementById(`screen-${current}`).classList.remove('screen-active');
+            document.getElementById(`screen-${current}`).classList.add('hidden');
+            
+            document.getElementById(`screen-${next}`).classList.remove('hidden');
+            document.getElementById(`screen-${next}`).classList.add('screen-active');
+
+            // Small surprise confetti punch when shifting views
+            if(next === 2 || next === 3 || next === 4) {
+                confetti({ particleCount: 30, spread: 50, origin: { y: 0.8 } });
+            }
+        }
+
+        // Play Music Control (Triggers immediately on first click)
+        function playMusic() {
+            const music = document.getElementById('bg-music');
+            music.play().catch(err => console.log("Audio play blocked by browser. Needs click interaction."));
+            startFloatingElements();
+        }
+
+        // Mid-way transition Celebration Confetti
+        function triggerCelebrationConfetti() {
+            confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+        }
+
+        // Final Screen Continuous Confetti Shower
+        function triggerFinalBlast() {
+            var duration = 6 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({ particleCount: 6, angle: 60, spread: 55, origin: { x: 0 } });
+                confetti({ particleCount: 6, angle: 120, spread: 55, origin: { x: 1 } });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // Floating Balloons and Hearts Generator
+        function startFloatingElements() {
+            const symbols = ['🎈', '💖', '✨', '🌸', '💝'];
+            setInterval(() => {
+                const element = document.createElement('div');
+                element.className = 'fixed text-3xl select-none z-0 pointer-events-none transition-opacity duration-1000';
+                element.style.left = Math.random() * 95 + 'vw';
+                element.style.bottom = '-60px';
+                element.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                
+                let currentBottom = -60;
+                const riseSpeed = Math.random() * 1.5 + 1;
+                const swingAmplitude = Math.random() * 15 + 10;
+                
+                const animateInterval = setInterval(() => {
+                    if (currentBottom > window.innerHeight + 60) {
+                        clearInterval(animateInterval);
+                        element.remove();
+                    } else {
+                        currentBottom += riseSpeed;
+                        element.style.bottom = currentBottom + 'px';
+                        element.style.transform = `translateX(${Math.sin(currentBottom / 40) * swingAmplitude}px)`;
+                    }
+                }, 12);
+
+                document.body.appendChild(element);
+            }, 900);
+        }
+    </script>
+</body>
+</html>
